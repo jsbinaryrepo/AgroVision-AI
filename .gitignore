@@ -1,0 +1,4 @@
+__pycache__/
+.venv/
+agrovision/images/
+agrovision/explanation/

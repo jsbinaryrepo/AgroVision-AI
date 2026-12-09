@@ -6,6 +6,8 @@ AgroVision is an experimental single-leaf classifier for tomato and maize. The s
 
 ## Run a prediction
 
+On Windows, run `python predict.py` from this folder to open a photo picker. Choose a clear tomato or maize leaf photo. The terminal shows the result and the path to the overlay for accepted predictions. In VS Code, opening `predict.py` and choosing **Run Python File** does the same with the selected interpreter. Prediction needs the checkpoint and your photo. The training images are needed only for retraining.
+
 Use Python 3.12. The commands below assume PowerShell and the extracted project directory.
 
 ```powershell

@@ -1,6 +1,8 @@
 """Run a trained checkpoint and optionally render a Grad-CAM explanation."""
 import argparse
 import json
+import os
+import subprocess
 from pathlib import Path
 
 import numpy as np
@@ -29,12 +31,48 @@ def explain(network, inputs, target, original, output):
     Image.composite(colored, original, alpha).save(output / "overlay.png")
 
 
+def choose_image():
+    script = """
+Add-Type -AssemblyName System.Windows.Forms
+$dialog = New-Object System.Windows.Forms.OpenFileDialog
+$dialog.Title = 'Choose a tomato or maize leaf photo'
+$dialog.Filter = 'Photos (*.jpg;*.jpeg;*.png;*.webp)|*.jpg;*.jpeg;*.png;*.webp|All files (*.*)|*.*'
+try {
+    if ($dialog.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) {
+        [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+        Write-Output $dialog.FileName
+    }
+} finally {
+    $dialog.Dispose()
+}
+"""
+    selection = subprocess.run(
+        ["powershell.exe", "-NoProfile", "-STA", "-Command", script],
+        check=True, capture_output=True, encoding="utf-8",
+    ).stdout.strip()
+    return Path(selection) if selection else None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("checkpoint", type=Path)
-    parser.add_argument("image", type=Path)
+    parser.add_argument("checkpoint", type=Path, nargs="?", default=Path(__file__).with_name("adapted.pt"))
+    parser.add_argument("image", type=Path, nargs="?")
     parser.add_argument("--explain", type=Path)
     args = parser.parse_args()
+    if args.image is None:
+        if os.name != "nt":
+            parser.error("Provide a path to a leaf photo.")
+        try:
+            args.image = choose_image()
+        except (OSError, subprocess.CalledProcessError):
+            parser.error("Could not open the photo picker. Provide the full path to a leaf photo.")
+        if args.image is None:
+            print("No photo selected.")
+            return
+        if args.explain is None:
+            args.explain = Path(__file__).with_name("explanation")
+    if not args.image.is_file():
+        parser.error(f"Photo not found: {args.image}")
     torch.set_num_threads(4)
     saved = torch.load(args.checkpoint, map_location="cpu", weights_only=True)
     if saved["labels"] != LABELS or saved["size"] != SIZE:
@@ -66,6 +104,7 @@ def main():
         if args.explain:
             explain(network, inputs, index, image, args.explain)
             result["explanation"] = "The heatmap highlights regions that influenced the prediction."
+            result["overlay_path"] = str((args.explain / "overlay.png").resolve())
     print(json.dumps(result, indent=2))
 
 
