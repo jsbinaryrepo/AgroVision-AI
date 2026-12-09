@@ -1,0 +1,86 @@
+{
+  "revisions": {
+    "spMohanty/PlantVillage-Dataset": "7f7ecc7e1eaca78107e3affe7cb5abd9427e139a",
+    "pratikkayal/PlantDoc-Dataset": "5467f6012d78d1c446145d5f582da6096f852ae8"
+  },
+  "seed": 42,
+  "cap": 160,
+  "inventory": {
+    "pv/Corn_(maize)___Common_rust_": 1192,
+    "pv/Corn_(maize)___Northern_Leaf_Blight": 985,
+    "pv/Corn_(maize)___healthy": 1162,
+    "pv/Tomato___Early_blight": 1000,
+    "pv/Tomato___Late_blight": 1909,
+    "pv/Tomato___healthy": 1591,
+    "pd/Corn_(maize)___Common_rust_": 116,
+    "pd/Corn_(maize)___Northern_Leaf_Blight": 192,
+    "pd/Corn_(maize)___healthy": 0,
+    "pd/Tomato___Early_blight": 88,
+    "pd/Tomato___Late_blight": 111,
+    "pd/Tomato___healthy": 63
+  },
+  "counts": {
+    "train": {
+      "Corn_(maize)___Common_rust_": 111,
+      "Corn_(maize)___Northern_Leaf_Blight": 112,
+      "Corn_(maize)___healthy": 112,
+      "Tomato___Early_blight": 106,
+      "Tomato___Late_blight": 110,
+      "Tomato___healthy": 109
+    },
+    "val": {
+      "Corn_(maize)___Common_rust_": 25,
+      "Corn_(maize)___Northern_Leaf_Blight": 24,
+      "Corn_(maize)___healthy": 24,
+      "Tomato___Early_blight": 31,
+      "Tomato___Late_blight": 26,
+      "Tomato___healthy": 29
+    },
+    "test": {
+      "Corn_(maize)___Common_rust_": 24,
+      "Corn_(maize)___Northern_Leaf_Blight": 24,
+      "Corn_(maize)___healthy": 24,
+      "Tomato___Early_blight": 23,
+      "Tomato___Late_blight": 24,
+      "Tomato___healthy": 22
+    },
+    "external": {
+      "Corn_(maize)___Common_rust_": 114,
+      "Corn_(maize)___Northern_Leaf_Blight": 185,
+      "Corn_(maize)___healthy": 0,
+      "Tomato___Early_blight": 83,
+      "Tomato___Late_blight": 106,
+      "Tomato___healthy": 63
+    }
+  },
+  "unknown_count": 120,
+  "corrupt": 0,
+  "leaf_metadata_matches": 328,
+  "near_duplicate_candidate_pairs": 19,
+  "external_overlap_removed": 1,
+  "conflicting_cluster_images_removed": 2,
+  "exact_duplicates_removed": 2,
+  "external_near_repeats_removed": 14,
+  "dimensions": {
+    "pv": {
+      "width": [
+        256,
+        256
+      ],
+      "height": [
+        256,
+        256
+      ]
+    },
+    "pd": {
+      "width": [
+        150,
+        4608
+      ],
+      "height": [
+        150,
+        5312
+      ]
+    }
+  }
+}

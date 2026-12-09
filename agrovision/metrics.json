@@ -1,0 +1,845 @@
+{
+  "selected": "mobilenet",
+  "device": "cpu",
+  "torch": "2.7.1+cpu",
+  "seed": 42,
+  "size": 128,
+  "labels": [
+    "Corn_(maize)___Common_rust_",
+    "Corn_(maize)___Northern_Leaf_Blight",
+    "Corn_(maize)___healthy",
+    "Tomato___Early_blight",
+    "Tomato___Late_blight",
+    "Tomato___healthy"
+  ],
+  "models": {
+    "baseline": {
+      "val_macro_f1": 0.8291192896278724,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.307120385314479,
+          "val_loss": 1.4582127332687378,
+          "val_macro_f1": 0.32391739245943724
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.9370873819697987,
+          "val_loss": 0.9889191389083862,
+          "val_macro_f1": 0.665864630679091
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.7924479296713164,
+          "val_loss": 0.7447904348373413,
+          "val_macro_f1": 0.7806412531551917
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.6756116755080945,
+          "val_loss": 0.6317318677902222,
+          "val_macro_f1": 0.7846867361877199
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.5829249479553916,
+          "val_loss": 0.5144179463386536,
+          "val_macro_f1": 0.805461263979577
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.5156166174195029,
+          "val_loss": 0.4959200918674469,
+          "val_macro_f1": 0.8209890481015102
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.48660357215187766,
+          "val_loss": 0.43481796979904175,
+          "val_macro_f1": 0.8291192896278724
+        }
+      ],
+      "temperature": 0.5308844447135925,
+      "threshold": 0.6499999999999999,
+      "blur_floor": 80.03977600097656,
+      "val": {
+        "accuracy": 0.8427672955974843,
+        "macro_f1": 0.8291192896278724,
+        "per_class": {
+          "Corn_(maize)___Common_rust_": {
+            "precision": 0.8571428571428571,
+            "recall": 0.96,
+            "f1-score": 0.9056603773584906,
+            "support": 25.0
+          },
+          "Corn_(maize)___Northern_Leaf_Blight": {
+            "precision": 0.96,
+            "recall": 1.0,
+            "f1-score": 0.9795918367346939,
+            "support": 24.0
+          },
+          "Corn_(maize)___healthy": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 24.0
+          },
+          "Tomato___Early_blight": {
+            "precision": 0.6511627906976745,
+            "recall": 0.9032258064516129,
+            "f1-score": 0.7567567567567568,
+            "support": 31.0
+          },
+          "Tomato___Late_blight": {
+            "precision": 0.5833333333333334,
+            "recall": 0.2692307692307692,
+            "f1-score": 0.3684210526315789,
+            "support": 26.0
+          },
+          "Tomato___healthy": {
+            "precision": 1.0,
+            "recall": 0.9310344827586207,
+            "f1-score": 0.9642857142857143,
+            "support": 29.0
+          },
+          "accuracy": 0.8427672955974843,
+          "macro avg": {
+            "precision": 0.8419398301956441,
+            "recall": 0.8439151764068339,
+            "f1-score": 0.8291192896278724,
+            "support": 159.0
+          },
+          "weighted avg": {
+            "precision": 0.835353991238151,
+            "recall": 0.8427672955974843,
+            "f1-score": 0.824870478350699,
+            "support": 159.0
+          }
+        },
+        "confusion": [
+          [
+            24,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            24,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            24,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            28,
+            3,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            15,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            27
+          ]
+        ],
+        "selective": {
+          "total": 159,
+          "accepted": 134,
+          "coverage": 0.8427672955974843,
+          "accepted_errors": 12,
+          "accepted_error_rate": 0.08955223880597014
+        }
+      },
+      "test": {
+        "accuracy": 0.8368794326241135,
+        "macro_f1": 0.8332780266578176,
+        "per_class": {
+          "Corn_(maize)___Common_rust_": {
+            "precision": 0.96,
+            "recall": 1.0,
+            "f1-score": 0.9795918367346939,
+            "support": 24.0
+          },
+          "Corn_(maize)___Northern_Leaf_Blight": {
+            "precision": 0.92,
+            "recall": 0.9583333333333334,
+            "f1-score": 0.9387755102040817,
+            "support": 24.0
+          },
+          "Corn_(maize)___healthy": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 24.0
+          },
+          "Tomato___Early_blight": {
+            "precision": 0.5806451612903226,
+            "recall": 0.782608695652174,
+            "f1-score": 0.6666666666666666,
+            "support": 23.0
+          },
+          "Tomato___Late_blight": {
+            "precision": 0.5882352941176471,
+            "recall": 0.4166666666666667,
+            "f1-score": 0.4878048780487805,
+            "support": 24.0
+          },
+          "Tomato___healthy": {
+            "precision": 1.0,
+            "recall": 0.8636363636363636,
+            "f1-score": 0.926829268292683,
+            "support": 22.0
+          },
+          "accuracy": 0.8368794326241135,
+          "macro avg": {
+            "precision": 0.8414800759013282,
+            "recall": 0.8368741765480895,
+            "f1-score": 0.8332780266578176,
+            "support": 141.0
+          },
+          "weighted avg": {
+            "precision": 0.8410814593510706,
+            "recall": 0.8368794326241135,
+            "f1-score": 0.8331326995423666,
+            "support": 141.0
+          }
+        },
+        "confusion": [
+          [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            23,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            24,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            18,
+            4,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            12,
+            10,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            2,
+            19
+          ]
+        ],
+        "selective": {
+          "total": 141,
+          "accepted": 117,
+          "coverage": 0.8297872340425532,
+          "accepted_errors": 9,
+          "accepted_error_rate": 0.07692307692307693
+        }
+      },
+      "external": {
+        "accuracy": 0.30671506352087113,
+        "macro_f1": 0.2405597310632206,
+        "per_class": {
+          "Corn_(maize)___Common_rust_": {
+            "precision": 0.31746031746031744,
+            "recall": 0.17543859649122806,
+            "f1-score": 0.22598870056497175,
+            "support": 114.0
+          },
+          "Corn_(maize)___Northern_Leaf_Blight": {
+            "precision": 0.47342995169082125,
+            "recall": 0.5297297297297298,
+            "f1-score": 0.5,
+            "support": 185.0
+          },
+          "Tomato___Early_blight": {
+            "precision": 0.17391304347826086,
+            "recall": 0.2891566265060241,
+            "f1-score": 0.2171945701357466,
+            "support": 83.0
+          },
+          "Tomato___Late_blight": {
+            "precision": 0.2647058823529412,
+            "recall": 0.25471698113207547,
+            "f1-score": 0.25961538461538464,
+            "support": 106.0
+          },
+          "Tomato___healthy": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 63.0
+          },
+          "micro avg": {
+            "precision": 0.32688588007736946,
+            "recall": 0.30671506352087113,
+            "f1-score": 0.31647940074906367,
+            "support": 551.0
+          },
+          "macro avg": {
+            "precision": 0.24590183899646814,
+            "recall": 0.2498083867718115,
+            "f1-score": 0.2405597310632206,
+            "support": 551.0
+          },
+          "weighted avg": {
+            "precision": 0.30175793718944743,
+            "recall": 0.30671506352087113,
+            "f1-score": 0.2972941777765962,
+            "support": 551.0
+          }
+        },
+        "confusion": [
+          [
+            20,
+            58,
+            5,
+            17,
+            12,
+            2
+          ],
+          [
+            12,
+            98,
+            5,
+            52,
+            15,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            15,
+            20,
+            4,
+            24,
+            18,
+            2
+          ],
+          [
+            11,
+            25,
+            17,
+            26,
+            27,
+            0
+          ],
+          [
+            5,
+            6,
+            3,
+            19,
+            30,
+            0
+          ]
+        ],
+        "selective": {
+          "total": 551,
+          "accepted": 272,
+          "coverage": 0.49364791288566245,
+          "accepted_errors": 179,
+          "accepted_error_rate": 0.6580882352941176
+        }
+      },
+      "stress": {
+        "blur": {
+          "total": 551,
+          "accepted": 159,
+          "coverage": 0.2885662431941924,
+          "accepted_errors": 100,
+          "accepted_error_rate": 0.6289308176100629
+        },
+        "dim": {
+          "total": 551,
+          "accepted": 270,
+          "coverage": 0.4900181488203267,
+          "accepted_errors": 202,
+          "accepted_error_rate": 0.7481481481481481
+        }
+      },
+      "unknown": {
+        "total": 120,
+        "false_accepts": 56,
+        "false_accept_rate": 0.4666666666666667
+      },
+      "inference_ms_p50": 4.649100010283291,
+      "checkpoint_bytes": 104257
+    },
+    "mobilenet": {
+      "val_macro_f1": 0.9441532585300448,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.6000204158551765,
+          "val_loss": 0.3003122806549072,
+          "val_macro_f1": 0.8864532664885681
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.1653697357936339,
+          "val_loss": 0.19207355380058289,
+          "val_macro_f1": 0.9389211729889696
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.08070770104726156,
+          "val_loss": 0.18690310418605804,
+          "val_macro_f1": 0.915358253197397
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.0465482763494506,
+          "val_loss": 0.17916519939899445,
+          "val_macro_f1": 0.9272619047619047
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.03301898596638983,
+          "val_loss": 0.1828533113002777,
+          "val_macro_f1": 0.9441532585300448
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.02640728530558673,
+          "val_loss": 0.1836579591035843,
+          "val_macro_f1": 0.9320859355703751
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.01727317249910398,
+          "val_loss": 0.167907252907753,
+          "val_macro_f1": 0.938888888888889
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.011938040415671739,
+          "val_loss": 0.17110605537891388,
+          "val_macro_f1": 0.9333970259034219
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.007401520250873132,
+          "val_loss": 0.16685691475868225,
+          "val_macro_f1": 0.9333970259034219
+        }
+      ],
+      "temperature": 1.1220184564590454,
+      "threshold": 0.35,
+      "blur_floor": 80.03977600097656,
+      "val": {
+        "accuracy": 0.9433962264150944,
+        "macro_f1": 0.9441532585300448,
+        "per_class": {
+          "Corn_(maize)___Common_rust_": {
+            "precision": 0.96,
+            "recall": 0.96,
+            "f1-score": 0.96,
+            "support": 25.0
+          },
+          "Corn_(maize)___Northern_Leaf_Blight": {
+            "precision": 0.9583333333333334,
+            "recall": 0.9583333333333334,
+            "f1-score": 0.9583333333333334,
+            "support": 24.0
+          },
+          "Corn_(maize)___healthy": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 24.0
+          },
+          "Tomato___Early_blight": {
+            "precision": 0.8333333333333334,
+            "recall": 0.967741935483871,
+            "f1-score": 0.8955223880597015,
+            "support": 31.0
+          },
+          "Tomato___Late_blight": {
+            "precision": 0.9523809523809523,
+            "recall": 0.7692307692307693,
+            "f1-score": 0.851063829787234,
+            "support": 26.0
+          },
+          "Tomato___healthy": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 29.0
+          },
+          "accuracy": 0.9433962264150944,
+          "macro avg": {
+            "precision": 0.9506746031746033,
+            "recall": 0.942551006341329,
+            "f1-score": 0.9441532585300448,
+            "support": 159.0
+          },
+          "weighted avg": {
+            "precision": 0.9471398622342019,
+            "recall": 0.9433962264150944,
+            "f1-score": 0.9426971924799926,
+            "support": 159.0
+          }
+        },
+        "confusion": [
+          [
+            24,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            23,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            24,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            30,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            20,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            29
+          ]
+        ],
+        "selective": {
+          "total": 159,
+          "accepted": 157,
+          "coverage": 0.9874213836477987,
+          "accepted_errors": 9,
+          "accepted_error_rate": 0.05732484076433121
+        }
+      },
+      "test": {
+        "accuracy": 0.9361702127659575,
+        "macro_f1": 0.9356579420095343,
+        "per_class": {
+          "Corn_(maize)___Common_rust_": {
+            "precision": 1.0,
+            "recall": 0.9583333333333334,
+            "f1-score": 0.9787234042553191,
+            "support": 24.0
+          },
+          "Corn_(maize)___Northern_Leaf_Blight": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 24.0
+          },
+          "Corn_(maize)___healthy": {
+            "precision": 0.96,
+            "recall": 1.0,
+            "f1-score": 0.9795918367346939,
+            "support": 24.0
+          },
+          "Tomato___Early_blight": {
+            "precision": 0.84,
+            "recall": 0.9130434782608695,
+            "f1-score": 0.875,
+            "support": 23.0
+          },
+          "Tomato___Late_blight": {
+            "precision": 0.8636363636363636,
+            "recall": 0.7916666666666666,
+            "f1-score": 0.8260869565217391,
+            "support": 24.0
+          },
+          "Tomato___healthy": {
+            "precision": 0.9545454545454546,
+            "recall": 0.9545454545454546,
+            "f1-score": 0.9545454545454546,
+            "support": 22.0
+          },
+          "accuracy": 0.9361702127659575,
+          "macro avg": {
+            "precision": 0.9363636363636362,
+            "recall": 0.9362648221343873,
+            "f1-score": 0.9356579420095343,
+            "support": 141.0
+          },
+          "weighted avg": {
+            "precision": 0.9367891682785299,
+            "recall": 0.9361702127659575,
+            "f1-score": 0.9358202322005821,
+            "support": 141.0
+          }
+        },
+        "confusion": [
+          [
+            23,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            24,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            24,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            21,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            19,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            21
+          ]
+        ],
+        "selective": {
+          "total": 141,
+          "accepted": 139,
+          "coverage": 0.9858156028368794,
+          "accepted_errors": 9,
+          "accepted_error_rate": 0.06474820143884892
+        }
+      },
+      "external": {
+        "accuracy": 0.3793103448275862,
+        "macro_f1": 0.3364072120230755,
+        "per_class": {
+          "Corn_(maize)___Common_rust_": {
+            "precision": 0.4810126582278481,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.39378238341968913,
+            "support": 114.0
+          },
+          "Corn_(maize)___Northern_Leaf_Blight": {
+            "precision": 0.5652173913043478,
+            "recall": 0.35135135135135137,
+            "f1-score": 0.43333333333333335,
+            "support": 185.0
+          },
+          "Tomato___Early_blight": {
+            "precision": 0.3333333333333333,
+            "recall": 0.3373493975903614,
+            "f1-score": 0.33532934131736525,
+            "support": 83.0
+          },
+          "Tomato___Late_blight": {
+            "precision": 0.34545454545454546,
+            "recall": 0.7169811320754716,
+            "f1-score": 0.4662576687116564,
+            "support": 106.0
+          },
+          "Tomato___healthy": {
+            "precision": 0.16666666666666666,
+            "recall": 0.031746031746031744,
+            "f1-score": 0.05333333333333334,
+            "support": 63.0
+          },
+          "micro avg": {
+            "precision": 0.40980392156862744,
+            "recall": 0.3793103448275862,
+            "f1-score": 0.3939679547596607,
+            "support": 551.0
+          },
+          "macro avg": {
+            "precision": 0.3783369189973483,
+            "recall": 0.3541522492193098,
+            "f1-score": 0.3364072120230755,
+            "support": 551.0
+          },
+          "weighted avg": {
+            "precision": 0.4250190724394328,
+            "recall": 0.3793103448275862,
+            "f1-score": 0.37327315170469716,
+            "support": 551.0
+          }
+        },
+        "confusion": [
+          [
+            38,
+            48,
+            14,
+            3,
+            11,
+            0
+          ],
+          [
+            27,
+            65,
+            26,
+            16,
+            48,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            1,
+            0,
+            28,
+            42,
+            5
+          ],
+          [
+            4,
+            1,
+            1,
+            22,
+            76,
+            2
+          ],
+          [
+            3,
+            0,
+            0,
+            15,
+            43,
+            2
+          ]
+        ],
+        "selective": {
+          "total": 551,
+          "accepted": 515,
+          "coverage": 0.9346642468239564,
+          "accepted_errors": 313,
+          "accepted_error_rate": 0.6077669902912621
+        }
+      },
+      "stress": {
+        "blur": {
+          "total": 551,
+          "accepted": 245,
+          "coverage": 0.44464609800362975,
+          "accepted_errors": 189,
+          "accepted_error_rate": 0.7714285714285715
+        },
+        "dim": {
+          "total": 551,
+          "accepted": 481,
+          "coverage": 0.8729582577132486,
+          "accepted_errors": 307,
+          "accepted_error_rate": 0.6382536382536382
+        }
+      },
+      "unknown": {
+        "total": 120,
+        "false_accepts": 120,
+        "false_accept_rate": 1.0
+      },
+      "inference_ms_p50": 23.002300004009157,
+      "checkpoint_bytes": 6218123
+    }
+  }
+}
