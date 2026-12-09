@@ -19,6 +19,14 @@ python -m venv .venv
 
 The predictor returns JSON. For accepted predictions, the optional explanation directory contains the original, heatmap, and overlay. Capture one leaf in focus. Treat accepted outputs as prompts for further inspection. Confidence measures the model's score for the supported labels, and field performance is reported separately.
 
+## Model files and evaluation
+
+- `adapted.pt` is the trained checkpoint used to predict conditions from your photos.
+- `mobilenet.pt` is the original MobileNetV3 checkpoint used as the reference in the field adaptation experiment.
+- The [learning curves](learning-curves.png) and [confusion matrices](confusion-matrices.png) are evaluation charts. The small CNN's results remain in [evaluation.md](evaluation.md) and [metrics.json](metrics.json). Running `train.py` regenerates its checkpoint.
+
+PyTorch checkpoints are binary model weights. Use them with `predict.py`.
+
 ## Reproduce the comparison
 
 ```powershell
