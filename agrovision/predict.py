@@ -39,7 +39,9 @@ def main():
     saved = torch.load(args.checkpoint, map_location="cpu", weights_only=True)
     if saved["labels"] != LABELS or saved["size"] != SIZE:
         raise ValueError("Checkpoint label order or input size differs from this code.")
-    network = build(saved["name"]).eval()
+    unknown_class = saved.get("unknown_class")
+    classes = len(LABELS) + int(unknown_class is not None)
+    network = build(saved["name"], classes=classes).eval()
     network.load_state_dict(saved["state"])
     try:
         image = read_image(args.image)
@@ -50,7 +52,10 @@ def main():
     with torch.no_grad():
         scores = (network(inputs)[0] / saved["temperature"]).softmax(0)
         score, index = scores.max(0)
-    if min(image.size) < 64 or quality(image) < saved["blur_floor"] or score < saved["threshold"]:
+    if unknown_class is not None and int(index) == unknown_class:
+        result = dict(status="abstained", reason="possibly unsupported crop",
+                      message="AgroVision supports tomato and maize. Try a clear photo of one supported leaf.")
+    elif min(image.size) < 64 or quality(image) < saved["blur_floor"] or score < saved["threshold"]:
         result = dict(status="abstained",
                       message="I cannot confidently identify this image. Please upload a clearer image of one leaf.")
     else:

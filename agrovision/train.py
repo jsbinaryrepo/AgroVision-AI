@@ -80,13 +80,13 @@ class Baseline(nn.Module):
         return self.classifier(self.avgpool(self.features(images)).flatten(1))
 
 
-def build(name, weights=None):
+def build(name, weights=None, classes=len(LABELS)):
     if name == "baseline":
         return Baseline()
     model = models.mobilenet_v3_small(weights=None)
     if weights is not None:
         model.load_state_dict(torch.load(weights, map_location="cpu", weights_only=True))
-    model.classifier[-1] = nn.Linear(model.classifier[-1].in_features, len(LABELS))
+    model.classifier[-1] = nn.Linear(model.classifier[-1].in_features, classes)
     return model
 
 

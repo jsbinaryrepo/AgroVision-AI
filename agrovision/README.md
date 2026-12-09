@@ -2,7 +2,7 @@
 
 AgroVision is an experimental single-leaf classifier for tomato and maize. The six output classes cover healthy leaves for both crops, common rust and northern leaf blight for maize, and early and late blight for tomato.
 
-**Research prototype.** MobileNetV3 Small scored 0.936 macro F1 on PlantVillage and 0.336 on PlantDoc. Its abstention policy accepted all 120 unsupported-crop images in the stress test. Use this build for a controlled hackathon demonstration and further model development. See the [evaluation report](evaluation.md) for the measured error rates and class coverage.
+**Research prototype.** Use `adapted.pt` for the current demo. The adapted model uses PlantDoc training examples and learns an unsupported category. See the [same-split comparison](adaptation.md) for measured accuracy, false acceptance, and limitations.
 
 ## Run a prediction
 
@@ -12,10 +12,10 @@ Use Python 3.12. The commands below assume PowerShell and the extracted project 
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cpu
 .venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe predict.py mobilenet.pt path\to\leaf.jpg --explain explanation
+.venv\Scripts\python.exe predict.py adapted.pt path\to\leaf.jpg --explain explanation
 ```
 
-Use the selected checkpoint listed in the evaluation report. The predictor returns JSON. For accepted predictions, the optional explanation directory contains the original, heatmap, and overlay. Capture one leaf in focus. Treat accepted outputs as prompts for further inspection. Confidence measures the model's score for the supported labels, and field performance is reported separately.
+The predictor returns JSON. For accepted predictions, the optional explanation directory contains the original, heatmap, and overlay. Capture one leaf in focus. Treat accepted outputs as prompts for further inspection. Confidence measures the model's score for the supported labels, and field performance is reported separately.
 
 ## Reproduce the comparison
 
@@ -27,7 +27,13 @@ Copy-Item data/audit.json reproduced/
 .venv\Scripts\python.exe report.py reproduced
 ```
 
-The preparation script pins GitHub revisions, caps the controlled dataset at 160 randomly selected images per class, and records grouping and split decisions. It checks for exact duplicates and groups perceptually similar images with published leaf IDs when available. PlantDoc is held out from training, model selection, and calibration. The supported external set lacks a healthy-maize class. The unknown-crop stress set uses PlantDoc apple, grape, and soybean examples.
+To reproduce the field adaptation, run this after the original comparison:
+
+```powershell
+.venv\Scripts\python.exe adapt.py data reproduced --weights mobilenet-imagenet.pth --reference reproduced/mobilenet.pt
+```
+
+The preparation script pins GitHub revisions, caps the controlled dataset at 160 randomly selected images per class, and records grouping and split decisions. It checks for exact duplicates and groups perceptually similar images with published leaf IDs when available. The original comparison keeps PlantDoc outside training, selection, and calibration. Field adaptation uses its own documented PlantDoc splits. The supported external set lacks a healthy-maize class. The unknown-crop stress set uses PlantDoc apple, grape, and soybean examples.
 
 Inputs are padded to a square without stretching or center cropping, then resized to 128 pixels for a CPU-friendly experiment. Training uses horizontal flips and mild color jitter to expose the models to modest variation. The CNN samples augmentation each epoch. MobileNetV3 Small extracts a single seeded augmented view per training image and caches the frozen backbone features. Its classification head is trained on our crop–condition labels. Both runs use AdamW and stop after four epochs without improvement in validation macro F1. The training split is close to balanced after the per-class cap, so this comparison uses unweighted cross-entropy. The evaluation includes simulated blur and dimming, selective prediction coverage, and false acceptances for unsupported plants. Size is serialized checkpoint size and latency measures only the model's forward pass.
 
